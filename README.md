@@ -10,7 +10,7 @@ Deep Q-learning agents face two related but usually separately-solved problems:
 to replay?* Prior work addresses each in isolation bootstrapped ensembles or
 random network distillation drive exploration, while prioritized experience
 replay (PER) reweights transitions by TD-error to accelerate value learning.
-This project proposes **BEDER**, which reuses a single signal — the disagreement
+This project proposes **BEDER**, which reuses a single signal the disagreement
 between the Q-value heads of a bootstrapped, randomized-prior ensemble for
 *both* purposes: the agent acts by Thompson-sampling one head per episode
 (exploration through ensemble diversity), and it prioritizes replay by a
@@ -31,15 +31,15 @@ and full reproduction instructions are below.
   its policy is epsilon-greedy on a single network.
 - **Randomized Prior Functions** (Osband et al., 2018) fix bootstrapped DQN's
   tendency for head-disagreement to collapse as heads converge on well-visited
-  states, by adding a frozen random network to each head — but again, only in
+  states, by adding a frozen random network to each head but again, only in
   service of exploration.
 
 BEDER couples the *same* uncertainty estimate to both mechanisms and anneals its
 role in replay from "prioritize what's uncertain" (early, when the value
 function is unreliable everywhere) to "prioritize what's wrong" (late, when
 uncertainty has mostly collapsed and TD-error is the more informative signal).
-This is a small, well-scoped contribution — not a claim of a new SOTA
-algorithm — validated with ablations that isolate whether the coupling, the
+This is a small, well-scoped contribution not a claim of a new SOTA
+algorithm validated with ablations that isolate whether the coupling, the
 annealing, and the prior functions are each pulling their weight.
 
 ## Method
@@ -62,7 +62,7 @@ uncertainty proxy (Osband et al., 2018).
 
 - **Thompson sampling (BEDER, Bootstrapped DQN):** one head `k ~ Uniform(1..K)`
   is sampled at the start of each episode and acted on greedily for its
-  duration — exploration emerges from cross-episode ensemble diversity, with no
+  duration exploration emerges from cross-episode ensemble diversity, with no
   epsilon schedule needed.
 - **Epsilon-greedy (DQN, PER-DQN):** standard, acting on the mean-Q policy.
 
@@ -77,7 +77,7 @@ priority_i = ( β_t · norm(|TD_i|) + (1 − β_t) · norm(disagreement_i) + ε 
 where `disagreement_i = Var_k[ y_k(s_i, a_i) ]` is the variance of the
 bootstrapped Double-DQN target across heads, both signals are normalized by a
 running max to make them comparable, and `β_t` is linearly annealed from
-`β_start` to `β_end` over training — early replay favors novel/uncertain
+`β_start` to `β_end` over training early replay favors novel/uncertain
 transitions, later replay favors high-error corrections. Ablated priority modes
 (`td`, `disagreement`, fixed 50/50 blend) isolate whether the annealed blend
 earns its complexity.
@@ -93,22 +93,22 @@ from `β_IS_start` to 1. Full hyperparameters are in
 ## Experimental setup
 
 - **Environments:** CartPole-v1 (dense reward, sanity check), MountainCar-v0
-  (sparse reward, exploration-critical — the primary testbed for ablations),
+  (sparse reward, exploration-critical the primary testbed for ablations),
   Acrobot-v1 (sparse-ish, harder credit assignment). All classic control, no
   Box2D dependency, so the whole grid runs on a laptop CPU.
 - **Baselines:** DQN, PER-DQN, Bootstrapped DQN (with prior functions, uniform
   replay), all implemented on the *same* `Agent`/`EnsembleQNetwork` codebase as
-  BEDER (they are specific flag settings of one configurable agent — see
+  BEDER (they are specific flag settings of one configurable agent see
   [`src/beder/agent.py`](src/beder/agent.py)) so the comparison isolates the
   algorithmic differences rather than incidental implementation differences.
 - **Seeds:** 5 per (environment, method) cell for the main comparison and every
-  ablation — enough for a paired Welch's t-test / Mann-Whitney U, not enough to
+  ablation enough for a paired Welch's t-test / Mann-Whitney U, not enough to
   rule out small effect sizes; see Limitations.
 - **Metrics:** learning curves (periodic greedy evaluation return vs. env
   steps, mean ± 95% CI across seeds), area-under-curve (sample efficiency), and
   final performance (mean of the last 3 evaluation points).
 - **Compute:** entire grid (100 runs) completes in well under 30 minutes on an
-  8-core laptop CPU using process-level parallelism — see
+  8-core laptop CPU using process-level parallelism see
   [`scripts/run_experiments.py`](scripts/run_experiments.py).
 
 Reproduce everything with:
@@ -125,7 +125,7 @@ python analysis/run_analysis.py                # aggregates + generates figures/
 
 **Headline finding: at n=5 seeds, no pairwise difference between BEDER and any
 baseline reaches statistical significance in any environment.** This is itself
-a real and useful result — RL evaluations are notoriously high-variance
+a real and useful result RL evaluations are notoriously high-variance
 (Henderson et al., 2018), and it means the honest conclusion is "not
 distinguishable from baselines with this seed budget," not "BEDER wins."
 The trends below are directional, not confirmed.
@@ -159,23 +159,23 @@ in any environment.
   well; plain **Bootstrapped DQN has the best mean**, and BEDER is in the
   middle of the pack. Dense reward gives PER's TD-error signal plenty to work
   with already, so there's little room for an uncertainty-replay signal to add
-  value — expected going in, and confirmed.
+  value expected going in, and confirmed.
 - **MountainCar-v0** (sparse reward, the primary testbed): **PER-DQN is the
   strongest method**, consistently reaching the flag more often. BEDER beats
-  vanilla DQN and Bootstrapped DQN but not PER-DQN — i.e., the ensemble
+  vanilla DQN and Bootstrapped DQN but not PER-DQN i.e., the ensemble
   machinery didn't earn its complexity over a simple, well-tuned baseline here.
   This was the environment the design was aimed at, and it did not win.
 - **Acrobot-v1**: BEDER has the best mean return and the smallest gap to
   significance vs. its closest baseline, consistent with the intuition that
   harder credit-assignment problems benefit more from combining
-  uncertainty-driven exploration and replay — but 5 seeds isn't enough to call
+  uncertainty-driven exploration and replay but 5 seeds isn't enough to call
   this confirmed.
 
 ## Ablations
 
 All ablations run on MountainCar-v0 (5 seeds), varying one element of BEDER at
 a time. As with the main comparison, **none of these differences reach
-significance either** (all Welch p > 0.28 vs. the full BEDER config) — so this
+significance either** (all Welch p > 0.28 vs. the full BEDER config) so this
 study cannot confirm that any individual design choice (the annealed blend,
 K=5, prior functions, or Thompson sampling) is pulling its weight over the
 simpler alternative, within this compute budget.
@@ -190,7 +190,7 @@ simpler alternative, within this compute budget.
 | K=10 heads | -183.5 ± 20.6 | 0.414 |
 | No prior functions | -172.6 ± 30.2 | 0.809 |
 | Epsilon-greedy instead of Thompson | -175.0 ± 17.4 | 0.683 |
-| **BEDER (K=5, annealed blend, prior, Thompson)** | -167.4 ± 35.5 | — |
+| **BEDER (K=5, annealed blend, prior, Thompson)** | -167.4 ± 35.5 | |
 
 ![Replay priority signal ablation](results/figures/ablation_priority_signal.png)
 ![Ensemble size ablation](results/figures/ablation_ensemble_size.png)
@@ -198,7 +198,7 @@ simpler alternative, within this compute budget.
 ![Action selection ablation](results/figures/ablation_action_selection.png)
 
 Notably, **pure TD-error prioritization had the best mean of any MountainCar
-ablation variant** on this ensemble+Thompson-sampling backbone — matching the
+ablation variant** on this ensemble+Thompson-sampling backbone matching the
 main-comparison finding that PER's simple signal is hard to beat here. The
 annealed blend is not shown to help over simpler alternatives at this sample
 size; a fair reading is that the *idea* (couple one uncertainty signal to both
@@ -209,7 +209,7 @@ provide evidence that it beats simpler baselines on classic control.
 
 - Increase to 20-30 seeds on MountainCar and Acrobot specifically, since those
   are where the direction of the effect looked most promising (Acrobot) or
-  most surprising (MountainCar) — 5 seeds is underpowered to resolve effect
+  most surprising (MountainCar) 5 seeds is underpowered to resolve effect
   sizes this small relative to the run-to-run variance.
 - Per-method hyperparameter tuning (this study fixed shared hyperparameters
   across methods for a controlled comparison, which is fair but likely
@@ -232,7 +232,7 @@ provide evidence that it beats simpler baselines on classic control.
   simple and worked well enough in practice, but is coarser than a proper
   rank/percentile normalization, which would be a natural follow-up.
 - No comparison against Random Network Distillation or Noisy Networks, two
-  other standard exploration baselines — scoped out to keep the grid small
+  other standard exploration baselines scoped out to keep the grid small
   enough to run in this timeframe.
 
 ## Project structure
@@ -244,7 +244,7 @@ tests/               17 unit tests (sum-tree correctness, network shapes/gradien
 scripts/             Experiment grid definition + parallel experiment runner
 analysis/            Aggregation (stats) and plotting (matplotlib)
 results/             summary/*.csv, summary/*.json, figures/*.png (committed);
-                     raw/ (per-run CSVs, gitignored — regenerate via scripts/run_experiments.py)
+                     raw/ (per-run CSVs, gitignored regenerate via scripts/run_experiments.py)
 ```
 
 ## References
