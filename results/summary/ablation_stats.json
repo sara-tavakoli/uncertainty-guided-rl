@@ -1,0 +1,210 @@
+{
+  "beder_td_only": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -15915700.0,
+      "baseline_std": 1544545.9122344016,
+      "welch_t": -2.0601024603621414,
+      "welch_p": 0.08015662675747477,
+      "mannwhitney_u": 5.0,
+      "mannwhitney_p": 0.15079365079365079,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -152.2133333333333,
+      "baseline_std": 29.824650505542856,
+      "welch_t": -0.7343352988133578,
+      "welch_p": 0.4843151577550702,
+      "mannwhitney_u": 8.0,
+      "mannwhitney_p": 0.42063492063492064,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  },
+  "beder_disagreement_only": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -18394900.0,
+      "baseline_std": 721121.2103384562,
+      "welch_t": 1.4924012191654752,
+      "welch_p": 0.17686403609754417,
+      "mannwhitney_u": 19.0,
+      "mannwhitney_p": 0.20450053332564166,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -178.73333333333335,
+      "baseline_std": 26.081325801338316,
+      "welch_t": 0.5732597101205144,
+      "welch_p": 0.5835894374799577,
+      "mannwhitney_u": 15.0,
+      "mannwhitney_p": 0.6723358083659552,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  },
+  "beder_blend_fixed_mid": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -17509600.0,
+      "baseline_std": 883382.9435754349,
+      "welch_t": -0.14156121601589453,
+      "welch_p": 0.8909515029674703,
+      "mannwhitney_u": 11.0,
+      "mannwhitney_p": 0.8412698412698413,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -158.58666666666664,
+      "baseline_std": 26.70582125471689,
+      "welch_t": -0.4456338202788864,
+      "welch_p": 0.6685603022858562,
+      "mannwhitney_u": 11.0,
+      "mannwhitney_p": 0.8412698412698413,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  },
+  "beder_k2": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -17810400.0,
+      "baseline_std": 885818.5056770941,
+      "welch_t": 0.3728608680890391,
+      "welch_p": 0.7190019626901217,
+      "mannwhitney_u": 17.0,
+      "mannwhitney_p": 0.42063492063492064,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -169.24,
+      "baseline_std": 22.434873646971035,
+      "welch_t": 0.09584294360499697,
+      "welch_p": 0.9264262024024009,
+      "mannwhitney_u": 11.0,
+      "mannwhitney_p": 0.8412698412698413,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  },
+  "beder_k3": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -16884700.0,
+      "baseline_std": 1263182.17213512,
+      "welch_t": -0.99638070257762,
+      "welch_p": 0.35022753520105077,
+      "mannwhitney_u": 6.0,
+      "mannwhitney_p": 0.2222222222222222,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -145.45333333333332,
+      "baseline_std": 22.337830393005195,
+      "welch_t": -1.172148596225906,
+      "welch_p": 0.2809073943049568,
+      "mannwhitney_u": 8.0,
+      "mannwhitney_p": 0.42063492063492064,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  },
+  "beder_k10": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -18376100.0,
+      "baseline_std": 362520.41321834555,
+      "welch_t": 1.7043148049196708,
+      "welch_p": 0.1477504894254373,
+      "mannwhitney_u": 20.5,
+      "mannwhitney_p": 0.11607394330990008,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -183.48,
+      "baseline_std": 20.566337112432592,
+      "welch_t": 0.8742140419262121,
+      "welch_p": 0.41353758572739113,
+      "mannwhitney_u": 17.0,
+      "mannwhitney_p": 0.39761475195653073,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  },
+  "beder_no_prior": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -17967300.0,
+      "baseline_std": 1482355.8783234206,
+      "welch_t": 0.4744586345815457,
+      "welch_p": 0.6498973990446744,
+      "mannwhitney_u": 17.0,
+      "mannwhitney_p": 0.39761475195653073,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -172.64000000000001,
+      "baseline_std": 30.189129758168846,
+      "welch_t": 0.2495138212312088,
+      "welch_p": 0.809409296881503,
+      "mannwhitney_u": 16.0,
+      "mannwhitney_p": 0.5258089534529393,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  },
+  "beder_epsilon_greedy": {
+    "auc": {
+      "treatment_mean": -17592300.0,
+      "treatment_std": 962330.6084709142,
+      "baseline_mean": -18381700.0,
+      "baseline_std": 406474.2611777528,
+      "welch_t": 1.6897005412165127,
+      "welch_p": 0.14769657944787734,
+      "mannwhitney_u": 20.5,
+      "mannwhitney_p": 0.11607394330990008,
+      "n_treatment": 5,
+      "n_baseline": 5
+    },
+    "final": {
+      "treatment_mean": -167.44,
+      "treatment_std": 35.50006572763869,
+      "baseline_mean": -175.02666666666667,
+      "baseline_std": 17.36660908499731,
+      "welch_t": 0.42925545111977326,
+      "welch_p": 0.6831949834552468,
+      "mannwhitney_u": 13.5,
+      "mannwhitney_p": 0.9165626446795413,
+      "n_treatment": 5,
+      "n_baseline": 5
+    }
+  }
+}
