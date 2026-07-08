@@ -7,11 +7,11 @@ experience-replay prioritization in value-based deep reinforcement learning.**
 
 Deep Q-learning agents face two related but usually separately-solved problems:
 *where should the agent explore?* and *which past transitions is it most useful
-to replay?* Prior work addresses each in isolation — bootstrapped ensembles or
+to replay?* Prior work addresses each in isolation bootstrapped ensembles or
 random network distillation drive exploration, while prioritized experience
 replay (PER) reweights transitions by TD-error to accelerate value learning.
 This project proposes **BEDER**, which reuses a single signal — the disagreement
-between the Q-value heads of a bootstrapped, randomized-prior ensemble — for
+between the Q-value heads of a bootstrapped, randomized-prior ensemble for
 *both* purposes: the agent acts by Thompson-sampling one head per episode
 (exploration through ensemble diversity), and it prioritizes replay by a
 schedule-annealed blend of that disagreement and the ordinary TD-error (learning
